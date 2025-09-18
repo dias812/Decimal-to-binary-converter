@@ -1,0 +1,31 @@
+{
+  "name": "dec2bin-ts",
+  "version": "1.0.0",
+  "description": "Production-ready decimal to binary converter with exact rational arithmetic",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "dec2bin": "./dist/cli.mjs"
+  },
+  "scripts": {
+    "build": "tsc",
+    "build:web": "tsc web/app.ts --outDir web --target ES2022 --module ES2022 --moduleResolution bundler --allowSyntheticDefaultImports --esModuleInterop",
+    "dev": "tsx src/cli.ts",
+    "dev:web": "node server.mjs",
+    "test": "vitest run",
+    "lint": "echo 'lint stub'"
+  },
+  "keywords": ["decimal", "binary", "converter", "bigint", "rational", "typescript"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "tsx": "^4.7.0",
+    "vitest": "^1.2.0",
+    "@types/node": "^20.11.0",
+    "typescript": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dec2Bin - Decimal to Binary Converter</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <header>
+                <h1>Dec2Bin</h1>
+                <p>Decimal to Binary Converter</p>
+            </header>
+
+            <main>
+                <div class="input-section">
+                    <label for="decimal-input">Decimal Number</label>
+                    <input 
+                        type="text" 
+                        id="decimal-input" 
+                        placeholder="Enter decimal number (e.g., 173, 0.625, -37.5)"
+                        autocomplete="off"
+                        spellcheck="false"
+                    >
+                </div>
+
+                <div class="controls-grid">
+                    <div class="control-group">
+                        <label for="precision">Precision</label>
+                        <input type="number" id="precision" min="0" max="64" value="16">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="rounding">Rounding</label>
+                        <select id="rounding">
+                            <option value="half-even">Half Even</option>
+                            <option value="half-up">Half Up</option>
+                            <option value="truncate">Truncate</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="pad">Pad Width</label>
+                        <input type="number" id="pad" min="0" max="64" placeholder="None">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="group">Group Size</label>
+                        <input type="number" id="group" min="1" max="16" placeholder="None">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="mode">Mode</label>
+                        <select id="mode">
+                            <option value="auto">Auto</option>
+                            <option value="integer">Integer</option>
+                            <option value="fraction">Fraction</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group checkbox-group">
+                        <label>
+                            <input type="checkbox" id="prefix">
+                            <span class="checkmark"></span>
+                            Add 0b prefix
+                        </label>
+                    </div>
+                </div>
+
+                <div class="twos-complement-section">
+                    <div class="checkbox-group">
+                        <label>
+                            <input type="checkbox" id="twos-complement">
+                            <span class="checkmark"></span>
+                            Two's Complement
+                        </label>
+                    </div>
+                    <div class="control-group" id="width-control" style="display: none;">
+                        <label for="width">Bit Width</label>
+                        <select id="width">
+                            <option value="8">8 bits</option>
+                            <option value="16">16 bits</option>
+                            <option value="32">32 bits</option>
+                            <option value="64">64 bits</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="action-section">
+                    <button id="convert-btn" type="button">Convert</button>
+                </div>
+
+                <div class="error-section" id="error-section" style="display: none;">
+                    <div class="error-message" id="error-message"></div>
+                </div>
+
+                <div class="result-section" id="result-section" style="display: none;">
+                    <div class="result-header">
+                        <label for="result-output">Binary Result</label>
+                        <div class="result-actions">
+                            <span class="bit-count" id="bit-count"></span>
+                            <button id="copy-btn" type="button" title="Copy to clipboard">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="result-output" id="result-output"></div>
+                    <div class="copy-feedback" id="copy-feedback">Copied!</div>
+                </div>
+            </main>
+
+            <footer>
+                <p>Uses exact rational arithmetic • No floating-point errors</p>
+            </footer>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
